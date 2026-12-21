@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09111f" />
+    <meta name="description" content="TowerRush — un jeu de tour defense mobile avec trois secteurs et des vagues de plus en plus intenses." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309111f'/%3E%3Cpath d='M14 18h36v10H37v22H27V28H14z' fill='%2355e6ff'/%3E%3C/svg%3E" />
+    <title>TowerRush — Sauve la ville</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="brand-home" type="button" aria-label="Retour aux niveaux">
+          <span class="brand-mark">TR</span>
+          <span class="brand-name">TOWER<span>RUSH</span></span>
+        </button>
+        <span class="topbar-tag">JEU MOBILE · 100% GRATUIT</span>
+      </header>
+
+      <main>
+        <section class="screen level-select" id="level-select">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="live-dot"></span> LA DÉFENSE EST LANCÉE</p>
+              <h1>Construis.<br /><span>Lance. Résiste.</span></h1>
+              <p class="hero-description">Place tes tours sur la grille, guide tes défenses et arrête les hordes avant qu’elles n’atteignent le cœur de la ville.</p>
+              <button class="primary-button hero-button" id="quick-play" type="button">
+                Jouer maintenant <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="hero-tower tower-one"><span>⌁</span></div>
+              <div class="hero-tower tower-two"><span>✦</span></div>
+              <div class="hero-tower tower-three"><span>●</span></div>
+              <div class="hero-path"></div>
+              <div class="hero-enemy enemy-one"></div>
+              <div class="hero-enemy enemy-two"></div>
+              <span class="art-label">SECTEUR 01 · EN LIGNE</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CHOISIS TON SECTEUR</p>
+              <h2>Trois fronts. Une ville à sauver.</h2>
+            </div>
+            <span class="progress-pill" id="progress-pill">0/3 terminés</span>
+          </div>
+          <div class="level-grid" id="level-list"></div>
+
+          <div class="how-to">
+            <div class="how-to-heading">
+              <span class="mini-label">MODE D’EMPLOI</span>
+              <h2>Prêt en 30 secondes</h2>
+            </div>
+            <ol class="steps-list">
+              <li><span class="step-number">01</span><div><strong>Déploie</strong><p>Choisis une tour puis touche une case libre.</p></div></li>
+              <li><span class="step-number">02</span><div><strong>Lance la vague</strong><p>Les ennemis suivent le chemin lumineux.</p></div></li>
+              <li><span class="step-number">03</span><div><strong>Tiens bon</strong><p>Gagne des pièces et débloque le secteur suivant.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="screen game-screen" id="game-screen" hidden>
+          <div class="game-heading">
+            <button class="icon-button back-button" id="back-to-levels" type="button" aria-label="Retour aux niveaux">←</button>
+            <div class="game-title">
+              <p class="eyebrow" id="level-kicker">SECTEUR 01</p>
+              <h1 id="level-name">Néon City</h1>
+            </div>
+            <button class="icon-button" id="restart-button" type="button" aria-label="Recommencer le niveau" title="Recommencer">↻</button>
+          </div>
+
+          <div class="stats-bar" aria-label="État de la partie">
+            <div class="stat"><span class="stat-icon life-icon">♥</span><div><span class="stat-label">VIES</span><strong id="lives-value">20</strong></div></div>
+            <div class="stat"><span class="stat-icon coin-icon">✦</span><div><span class="stat-label">PIÈCES</span><strong id="coins-value">170</strong></div></div>
+            <div class="stat"><span class="stat-icon wave-icon">≋</span><div><span class="stat-label">VAGUE</span><strong id="wave-value">0/3</strong></div></div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="game-canvas" width="900" height="1000" tabindex="0" aria-label="Plateau de TowerRush. Choisis une tour puis touche une case libre pour la placer."></canvas>
+            <div class="canvas-badge" id="canvas-badge">PRÊT À DÉPLOYER</div>
+          </div>
+          <p class="game-message" id="game-message" role="status" aria-live="polite">Choisis une tour, puis touche une case libre.</p>
+
+          <div class="shop-heading">
+            <div><span class="mini-label">ARMURERIE</span><h2>Choisis ta défense</h2></div>
+            <span class="shop-tip">Touche une case pour placer</span>
+          </div>
+          <div class="tower-shop" id="tower-shop">
+            <button class="tower-card selected" type="button" data-tower="pulse" aria-pressed="true">
+              <span class="tower-card-icon pulse">⌁</span>
+              <span class="tower-card-copy"><strong>Impulsion</strong><small>Rapide et précise</small><span class="tower-cost">✦ 45</span></span>
+              <span class="tower-check">✓</span>
+            </button>
+            <button class="tower-card" type="button" data-tower="cannon" aria-pressed="false">
+              <span class="tower-card-icon cannon">●</span>
+              <span class="tower-card-copy"><strong>Cannon</strong><small>Frappe les blindés</small><span class="tower-cost">✦ 75</span></span>
+              <span class="tower-check">✓</span>
+            </button>
+            <button class="tower-card" type="button" data-tower="frost" aria-pressed="false">
+              <span class="tower-card-icon frost">✦</span>
+              <span class="tower-card-copy"><strong>Givre</strong><small>Ralentit la horde</small><span class="tower-cost">✦ 60</span></span>
+              <span class="tower-check">✓</span>
+            </button>
+          </div>
+          <button class="sell-button" id="sell-button" type="button" hidden>Vendre la tour sélectionnée <span id="sell-refund"></span></button>
+
+          <div class="game-actions">
+            <button class="primary-button wave-button" id="wave-button" type="button">Lancer la vague 1 <span aria-hidden="true">→</span></button>
+            <div class="secondary-actions">
+              <button class="secondary-button" id="pause-button" type="button">Ⅱ <span>Pause</span></button>
+              <button class="secondary-button" id="speed-button" type="button">1× <span>Vitesse</span></button>
+            </div>
+          </div>
+
+          <details class="mission-card">
+            <summary><span>Objectif du secteur</span><span class="summary-icon">＋</span></summary>
+            <p id="level-objective">Survis à 3 vagues et protège le cœur de Néon City.</p>
+            <div class="legend"><span><i class="legend-dot path-dot"></i>Chemin des ennemis</span><span><i class="legend-dot build-dot"></i>Zone constructible</span></div>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer"><span>TOWER RUSH</span><span>Fais gaffe aux drones. Et aux titans.</span></footer>
+    </div>
+
+    <div class="modal" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+      <div class="modal-card">
+        <div class="result-symbol" id="result-symbol">★</div>
+        <p class="eyebrow" id="result-kicker">SECTEUR SAUVÉ</p>
+        <h2 id="result-title">Belle défense !</h2>
+        <p id="result-copy">La ville est encore debout.</p>
+        <div class="result-stats" id="result-stats"></div>
+        <button class="primary-button" id="next-level-button" type="button">Secteur suivant <span>→</span></button>
+        <button class="secondary-button modal-secondary" id="retry-button" type="button">Rejouer ce secteur</button>
+        <button class="text-button" id="result-levels-button" type="button">Retour aux niveaux</button>
+      </div>
+    </div>
+
+    <noscript><p class="noscript">Active JavaScript pour jouer à TowerRush.</p></noscript>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
